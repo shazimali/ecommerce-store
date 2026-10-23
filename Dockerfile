@@ -41,7 +41,8 @@ RUN npm run build
 # ============================================
 # Stage 3: Final Laravel production image
 # ============================================
-FROM php:8.2-apache
+# Pinned to a patched release (CVE-2026-109618, CVE-2026-109619)
+FROM php:8.2.35-apache
 
 RUN apt-get update && apt-get install -y \
     git curl zip unzip \
@@ -71,6 +72,9 @@ RUN a2ensite 000-default.conf
 
 # Disable canonical name enforcement for multi-domain support
 RUN sed -i '/<\/VirtualHost>/i UseCanonicalName Off' /etc/apache2/sites-available/000-default.conf
+
+# PHP security overrides
+COPY docker/php/security.ini /usr/local/etc/php/conf.d/zz-security.ini
 
 WORKDIR /var/www/everyday_shop
 
