@@ -1,10 +1,56 @@
+# ------------------------------------------------------------------
+# This image is published PUBLICLY on Docker Hub.
+# Nothing secret may enter the build context. Runtime config comes
+# from the .env mounted on the VPS (see docker-compose.yml).
+# ------------------------------------------------------------------
+
+# VCS / CI / editor metadata
 .git
 .gitignore
+.gitattributes
+.github
+.editorconfig
+.idea
+.vscode
+.claude
+**/.DS_Store
+
+# Environment files & credentials (all variants, incl. .env.testing)
+.env
+.env.*
+auth.json
+*.pem
+*.key
+*.p12
+*.crt
+id_rsa*
+
+# Dependencies (re-installed inside the build)
 node_modules
 vendor
-storage/logs
-storage/framework
-.env
+
+# Laravel runtime state — may contain user uploads, sessions, logs,
+# OAuth/Passport keys or cached config with resolved secrets
+storage/*.key
+storage/logs/*
+storage/framework/cache/*
+storage/framework/sessions/*
+storage/framework/views/*
+storage/framework/testing/*
+storage/app/public/*
+storage/app/private/*
+storage/pail
+!storage/**/.gitignore
+bootstrap/cache/*.php
+public/storage
+public/hot
+
+# Dev / test only
 tests
-README.md
+phpunit.xml
+.phpunit.result.cache
 docker-compose.yml
+README.md
+Homestead.*
+npm-debug.log
+yarn-error.log
